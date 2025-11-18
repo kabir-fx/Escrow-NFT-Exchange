@@ -10,19 +10,19 @@ pub enum ErrorCode {
     #[msg("Incorrect NFT Type, decimals or supply")]
     InvalidNFT,
 
-    #[msg("Insufficient token balance in maker's account")]
+    #[msg("Insufficient SOL balance in maker's account")]
     NftTransferFailed,
 
     #[msg("Amount must be greater than zero")]
     InvalidAmount,
 
-    #[msg("Failed to withdraw tokens from vault")]
-    FailedNftWithdrawal,
+    #[msg("Failed to transfer NFT's ownership from Escrow Account")]
+    FailedNftTransfer,
 
-    #[msg("Failed to close escrow account")]
+    #[msg("Failed to close Escrow account")]
     FailedEscrowClosure,
 
-    #[msg("Failed to refund NFT from vault")]
+    #[msg("Failed to retrieve the ownership of NFT from Escrow account")]
     FailedRefundTransfer,
 
     #[msg("Failed to create a collection")]

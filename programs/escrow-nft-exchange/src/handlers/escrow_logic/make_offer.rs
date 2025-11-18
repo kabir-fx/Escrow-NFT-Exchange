@@ -81,9 +81,9 @@ pub struct MakeOffer<'info> {
 ///
 /// * `InvalidAmount` - If SOL amount is zero
 /// * `InvalidAsset` - If an invalid NFT is provided
-/// * `NftTransferFailed` - If maker lacks tokens for the transfer
+/// * `NftTransferFailed` - If maker lacks SOL for the transfer
 pub fn make_offer(ctx: Context<MakeOffer>, id: u64, requested_sol_amount: u64) -> Result<()> {
-    // Validate amounts to ensure that both (wanted, required) tokens are more than 0
+    // Validate amounts to ensure that requested SOL amount is more than 0
     require!(requested_sol_amount > 0, ErrorCode::InvalidAmount);
 
     require!(

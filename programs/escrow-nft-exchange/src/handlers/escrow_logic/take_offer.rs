@@ -81,7 +81,7 @@ pub struct TakeOffer<'info> {
 /// 
 /// # Errors
 ///
-/// * `FailedNftWithdrawal` - If Escrow NFT transfer fails
+/// * `FailedNftTransfer` - If Escrow NFT transfer fails
 /// * `FailedEscrowClosure` - If escrow account closure fails
 pub fn take_offer(ctx: Context<TakeOffer>) -> Result<()> {
     // Convert optional accounts to the format expected by Metaplex Core
@@ -122,7 +122,7 @@ pub fn take_offer(ctx: Context<TakeOffer>) -> Result<()> {
         .authority(Some(&ctx.accounts.escrow_account.to_account_info()))
         .new_owner(&ctx.accounts.taker.to_account_info())
         .invoke_signed(signer_seeds)
-        .map_err(|_| ErrorCode::FailedNftWithdrawal)?;
+        .map_err(|_| ErrorCode::FailedNftTransfer)?;
 
     // Close the vault and return the rent to the maker
     close_escrow_account(
