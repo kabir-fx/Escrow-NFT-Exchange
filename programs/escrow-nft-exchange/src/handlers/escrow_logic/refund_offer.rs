@@ -74,7 +74,11 @@ pub struct RefundOffer<'info> {
 /// - `maker` must be a signer of the transaction
 /// - `has_one = maker` ensures the offer's maker field matches the signer
 ///
-/// # Errors
+/// # Returns
+///
+/// Returns `Ok(())` on successful offer refund, or an error if the operation fails
+///
+///  # Errors
 ///
 /// * `FailedRefundTransfer` - If the Escrowed NFT transfer fails
 /// * `FailedRefundClosure` - If Escrow account closure fails

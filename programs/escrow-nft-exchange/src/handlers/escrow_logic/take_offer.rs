@@ -75,6 +75,10 @@ pub struct TakeOffer<'info> {
 ///
 /// * `ctx` - The instruction context containing all required accounts
 ///
+/// # Returns
+///
+/// Returns `Ok(())` on successful account closing, or an error if any of the operation fails
+/// 
 /// # Errors
 ///
 /// * `FailedNftWithdrawal` - If Escrow NFT transfer fails

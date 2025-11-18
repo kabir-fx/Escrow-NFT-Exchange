@@ -11,7 +11,7 @@ use crate::{error::ErrorCode, state::Offer};
 use anchor_lang::prelude::*;
 use mpl_core::{instructions::TransferV1CpiBuilder, ID as MPL_CORE_ID};
 
-// Accounts required for creating an escrow offer.
+/// Accounts required for creating an escrow offer.
 ///
 /// This struct defines all the accounts needed to create a new offer.
 #[derive(Accounts)]
@@ -73,6 +73,10 @@ pub struct MakeOffer<'info> {
 /// * `id` - Unique identifier for this offer
 /// * `requested_sol_amount` - Amount of SOL maker is requesting for this exchange (must be > 0)
 ///
+/// # Returns
+///
+/// Returns `Ok(())` on successful offer creation, or an error if the operation fails
+/// 
 /// # Errors
 ///
 /// * `InvalidAmount` - If SOL amount is zero

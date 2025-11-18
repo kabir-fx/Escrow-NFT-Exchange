@@ -13,6 +13,10 @@ use anchor_lang::prelude::*;
 ///
 /// * `escrow_account` - The escrow account to close
 /// * `destination` - Account to receive the recovered rent
+/// 
+/// # Returns
+///
+/// Returns `Ok(())` on successful collection creation, or an error if the operation fails
 pub fn close_escrow_account<'info>(
     escrow_account: &AccountInfo<'info>,
     destination: &AccountInfo<'info>,
